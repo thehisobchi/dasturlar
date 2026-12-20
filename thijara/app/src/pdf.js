@@ -97,14 +97,14 @@
     if (doc.getElementsByTagName('parsererror').length) throw new Error('Hujjat tuzilmasi buzilgan');
     var tana = tanaOgir(doc.documentElement, false);
     while (tana.length && tana[tana.length - 1].text === ' ') tana.pop();   // oxirgi böş qatorlar yangi böş sahifa oçmasin
-    var ru = o.til === 'ru', nom = (o.sarlavha || sarlavhaTop(tana) || '').slice(0, 90);
+    var ru = o.til === 'ru', en = o.til === 'en', nom = (o.sarlavha || sarlavhaTop(tana) || '').slice(0, 90);
     return {
       pageSize: 'A4', pageMargins: [70.9, 56, 42.5, 50],
       info: { title: nom, creator: 'THIjara — THE HISOBCHI', producer: 'THIjara' },
       defaultStyle: { font: 'LS', fontSize: 12, lineHeight: 1.08 },
       content: tana,
-      header: function (joriy) { return joriy > 1 && nom ? { text: nom + (ru ? ' — продолжение' : ' — davomi'), fontSize: 9, color: '#666666', margin: [70.9, 26, 42.5, 0], headlineLevel: 9 } : null; },
-      footer: function (joriy, jami) { return jami > 1 ? { text: (ru ? 'Страница ' : 'Sahifa ') + joriy + ' / ' + jami, fontSize: 9, color: '#666666', alignment: 'right', margin: [70.9, 16, 42.5, 0], headlineLevel: 9 } : null; },
+      header: function (joriy) { return joriy > 1 && nom ? { text: nom + (en ? ' — continued' : ru ? ' — продолжение' : ' — davomi'), fontSize: 9, color: '#666666', margin: [70.9, 26, 42.5, 0], headlineLevel: 9 } : null; },
+      footer: function (joriy, jami) { return jami > 1 ? { text: (en ? 'Page ' : ru ? 'Страница ' : 'Sahifa ') + joriy + ' / ' + jami, fontSize: 9, color: '#666666', alignment: 'right', margin: [70.9, 16, 42.5, 0], headlineLevel: 9 } : null; },
       // sarlavha (yoki jadval izohi) sahifa oxirida yolğiz qolsa — matni bilan birga keyingi sahifaga ötadi
       pageBreakBefore: function (n, keyingi) { return n.headlineLevel === 1 && keyingi.every(function (k) { return k.headlineLevel === 1 || k.headlineLevel === 9 || k.text === ' '; }); }
     };

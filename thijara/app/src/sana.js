@@ -6,9 +6,9 @@
 (function () {
   if (window.__thSana) return; window.__thSana = 1;
   var P = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
-  function til() { var l = (document.documentElement.getAttribute('lang') || '').toLowerCase(); return l.indexOf('ru') === 0 ? 'ru' : l.indexOf('cyrl') > 0 ? 'k' : 'uz'; }
+  function til() { var l = (document.documentElement.getAttribute('lang') || '').toLowerCase(); return l.indexOf('ru') === 0 ? 'ru' : l.indexOf('en') === 0 ? 'en' : l.indexOf('cyrl') > 0 ? 'k' : 'uz'; }
   function ru() { return til() === 'ru'; }
-  function namuna() { var x = til(); return x === 'ru' ? 'дд.мм.гггг' : x === 'k' ? 'кк.оо.йййй' : 'kk.oo.yyyy'; }
+  function namuna() { var x = til(); return x === 'ru' ? 'дд.мм.гггг' : x === 'en' ? 'dd.mm.yyyy' : x === 'k' ? 'кк.оо.йййй' : 'kk.oo.yyyy'; }
   function isoDan(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
   function isoga(s) {
     var m = /^\s*(\d{1,2})[.\/\-\s](\d{1,2})[.\/\-\s](\d{2}|\d{4})\s*$/.exec(s || ''); if (!m) return null;
@@ -28,7 +28,7 @@
     t.placeholder = namuna(); t.classList.add('th-sana-t');
     var lb = n.getAttribute('aria-label') || n.title; if (lb) t.setAttribute('aria-label', lb);
     var b = document.createElement('button'); b.type = 'button'; b.className = 'th-sana-b'; b.tabIndex = -1;
-    b.setAttribute('aria-label', ru() ? 'Выбрать в календаре' : 'Kalendardan tanlash');
+    b.setAttribute('aria-label', til() === 'en' ? 'Pick in the calendar' : ru() ? 'Выбрать в календаре' : 'Kalendardan tanlash');
     b.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
     // asl maydon sahifaga joylashib o'lchami ma'lum bo'lgach almashtiramiz: butun qatorni egallagan bo'lsa — yangi maydon ham shunday
     (function joyla(k) {
@@ -63,7 +63,8 @@
   // So'zlar ataylab sh/ch/o'/g' harfsiz tanlangan: eski va yangi lotin alifbosida bir xil yoziladi.
   function fYoz(k) { var x = til(), T = { uz: { f: 'Fayl tanlang', fs: 'Fayllarni tanlang', r: 'Rasm tanlang', rs: 'Rasmlarni tanlang', y: 'Hali tanlanmagan', n: ' ta fayl' },
       k: { f: 'Файл танланг', fs: 'Файлларни танланг', r: 'Расм танланг', rs: 'Расмларни танланг', y: 'Ҳали танланмаган', n: ' та файл' },
-      ru: { f: 'Выбрать файл', fs: 'Выбрать файлы', r: 'Выбрать фото', rs: 'Выбрать фото', y: 'Файл не выбран', n: ' файл(ов)' } }; return T[x][k]; }
+      ru: { f: 'Выбрать файл', fs: 'Выбрать файлы', r: 'Выбрать фото', rs: 'Выбрать фото', y: 'Файл не выбран', n: ' файл(ов)' },
+      en: { f: 'Choose file', fs: 'Choose files', r: 'Choose photo', rs: 'Choose photos', y: 'No file chosen', n: ' file(s)' } }; return T[x][k]; }
   function fayl(n) {
     if (n.__thFayl || n.type !== 'file' || !n.parentNode) return;
     if (n.hidden || n.style.display === 'none' || (n.parentNode && n.parentNode.tagName === 'LABEL' && /btn|tugma/.test(n.parentNode.className))) return;   // tugma ichiga yashirilgan maydonlar o'zi chiroyli

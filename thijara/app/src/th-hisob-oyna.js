@@ -40,9 +40,12 @@
     '.tho.tun .tho-c:hover{background:rgba(255,255,255,.06)}' +
     '.tho.tun .tho-dh.ogoh{color:#F0B44C}.tho.tun .tho-dh.tola{color:#FF8A80}';
   function uslub() { if (document.getElementById('tho-css')) return; var s = document.createElement('style'); s.id = 'tho-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
+  // Inglizça (2026-12-21): til 'en' bölsa ruscha matn şu lug'at bilan inglizçaga
+  var EN = { 'Аккаунт THE HISOBCHI': 'THE HISOBCHI account', 'Без ограничений — VIP': 'Unlimited — VIP', 'Бесплатно': 'Free', 'Бесплатный тариф': 'Free plan', 'Все возможности включены': 'All features on', 'Выйти': 'Sign out', 'Здравствуйте!': 'Hello!', 'Здравствуйте, ': 'Hello, ', 'Конфиденциальность': 'Privacy', 'Места': 'Slots', 'Организации': 'Companies', 'Объекты': 'Properties', 'Оферта': 'Offer', 'Подписка до ': 'Subscription until ', 'Подтверждённый аккаунт': 'Verified account', 'Управление аккаунтом': 'Manage account', ' — заняты': ' — full' };
+  function en(r) { if (r == null) return r; r = String(r); if (EN[r] != null) return EN[r]; for (var k in EN) if (k.length > 3 && r.indexOf(k) >= 0) r = r.split(k).join(EN[k]); return window.thEn ? window.thEn(r) : r; }
   function el(t, c, uz, ru, til) {
     var e = document.createElement(t); if (c) e.className = c;
-    if (uz != null) { e.textContent = til === 'ru' && ru != null ? ru : uz; if (ru != null) { e.setAttribute('data-uz', uz); e.setAttribute('data-ru', ru); } }
+    if (uz != null) { e.textContent = til === 'en' && ru != null ? en(ru) : til === 'ru' && ru != null ? ru : uz; if (ru != null) { e.setAttribute('data-uz', uz); e.setAttribute('data-ru', ru); e.setAttribute('data-en', en(ru)); } }
     return e;
   }
   function avatar(p, o) {   // profil rasmi; yuklanmasa — ism bosh harfi rangli doirada (hamma joyda bir xil rang)
@@ -59,10 +62,10 @@
   }
   /* o = { p: profil {email, ism, qisqa, rasm, vip, galochka},
            dastur: null (sayt) yoki { nom: 'THTax', rang: '#7A2E3A', ikon: dastur belgisi (url), harf: 'T', tarif: serverdagi tarif, son: ishlatilgani, birlik: ['Korxonalar','Организации'] },
-           til: 'uz' | 'ru', kabinet: fn, chiqish: fn, havola: fn(url) — dasturda brauzerda oçiş uçun } */
+           til: 'uz' | 'ru' | 'en', kabinet: fn, chiqish: fn, havola: fn(url) — dasturda brauzerda oçiş uçun } */
   function panel(o) {
     uslub(); var til = o.til || 'uz', p = o.p || {};
-    var M = el('div', 'tho' + (o.tun != null ? (o.tun ? ' tun' : '') : (tunmi() ? ' tun' : ''))); M.setAttribute('role', 'dialog'); M.setAttribute('aria-label', til === 'ru' ? 'Аккаунт THE HISOBCHI' : 'THE HISOBCHI hisobi');
+    var M = el('div', 'tho' + (o.tun != null ? (o.tun ? ' tun' : '') : (tunmi() ? ' tun' : ''))); M.setAttribute('role', 'dialog'); M.setAttribute('aria-label', til === 'en' ? 'THE HISOBCHI account' : til === 'ru' ? 'Аккаунт THE HISOBCHI' : 'THE HISOBCHI hisobi');
     if (o.dastur && o.dastur.rang) M.style.setProperty('--tho-a', o.dastur.rang);
     M.addEventListener('click', function (e) { e.stopPropagation(); });
     if (p.email) { var e = el('div', 'tho-e'); e.textContent = p.email; e.setAttribute('data-asl', ''); e.setAttribute('translate', 'no'); M.appendChild(e); }   // poçta va ism yozuvga ögirilmaydi

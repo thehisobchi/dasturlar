@@ -223,7 +223,7 @@
   // ---------- sozlamalar ----------
   function sozlama() {
     var s = B.sozlama;
-    return '<h1>Sozlamalar</h1><div class="panel" style="padding:14px 16px"><label class="m"><span>Interfeys tili</span><select data-til>' + [['uz', 'Lotin (özbek)'], ['kiril', 'Кирилл (ўзбек)'], ['ru', 'Русский']].map(function (t) { return '<option value="' + t[0] + '"' + ((window.THtil || 'uz') === t[0] ? ' selected' : '') + ' data-asl>' + t[1] + '</option>'; }).join('') + '</select></label></div><div class="panel" style="padding:14px 16px"><label class="m"><span>Ismingiz yoki korxona nomi (bosh sahifada körinadi)</span><input data-soz="ism" value="' + esc(s.ism) + '"></label>' +
+    return '<h1>Sozlamalar</h1><div class="panel" style="padding:14px 16px"><label class="m"><span>Interfeys tili</span><select data-til>' + [['uz', 'Lotin (özbek)'], ['kiril', 'Кирилл (ўзбек)'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<option value="' + t[0] + '"' + ((window.THtil || 'uz') === t[0] ? ' selected' : '') + ' data-asl>' + t[1] + '</option>'; }).join('') + '</select></label></div><div class="panel" style="padding:14px 16px"><label class="m"><span>Ismingiz yoki korxona nomi (bosh sahifada körinadi)</span><input data-soz="ism" value="' + esc(s.ism) + '"></label>' +
       rekvizitBlok() +
       '<label class="m"><span>Vikupda standart yaxlitlaş qadami</span><select data-soz="qadam">' + [1, 10, 100, 1000, 10000].map(function (q) { return '<option value="' + q + '"' + (Number(s.qadam) === q ? ' selected' : '') + '>' + q.toLocaleString('ru-RU').replace(/ /g, ' ') + '</option>'; }).join('') + '</select></label>' +
       '<div class="izoh" style="margin:6px 0">Qaysi yönalişlar bilan işlaysiz? Keraksizlari yaşiriladi (ma\'lumotlar öçmaydi).</div>' + Object.keys(M.YONALISH).map(function (k) { return '<label class="ch"><input type="checkbox" data-yon="' + k + '"' + (yonOn(k) ? ' checked' : '') + '> ' + M.YONALISH[k] + '</label>'; }).join('') + '</div>' +
@@ -545,7 +545,7 @@
   }
 
   // ---------- Word hujjatlar ----------
-  function HJ() { return window.THtil === 'ru' && window.HujjatRu ? window.HujjatRu : window.Hujjat; }
+  function HJ() { return window.THtil === 'ru' && window.HujjatRu ? window.HujjatRu : window.THtil === 'en' && window.HujjatEn ? window.HujjatEn : window.Hujjat; }
   // Shaxsiy ma'lumotlarim (rekvizitlar): Sozlamalarda ham, hisob menyusida ham bir xil maydonlar (2026-12-19)
   // Sozlamalardagi rekvizitlar: hisobga kirilgan bölsa — faqat körsatiladi, özgartiriş kabinetda (kabinet hamma joyda bitta); hisobsiz — şu yerda tahrirlanadi
   function rekvizitBlok() {
@@ -611,7 +611,7 @@
   }
   // To'lov grafigi Excel faylda (2026-12-19). Fayl matnlari rasmiy lotin yozuvida (yoki rus tilida) — ekrandagi yangi alifbo faylga o'tmaydi
   function grafikXlsx(sh) {
-    var ru = window.THtil === 'ru', T = function (uz, r) { return ru ? r : uz; }, h0 = M.holat(sh), ob = obyekt(sh.obyektId), so = function (t) { return Math.round(t) / 100; };
+    var ru = window.THtil === 'ru', T = function (uz, r) { return window.THtil === 'en' && window.THruEn ? window.THruEn(r) : ru ? r : uz; }, h0 = M.holat(sh), ob = obyekt(sh.obyektId), so = function (t) { return Math.round(t) / 100; };
     var HN = { tolangan: T('To\'langan', 'Оплачено'), qisman: T('Qisman to\'langan', 'Оплачено частично'), kutilmoqda: T('Kutilmoqda', 'Ожидается'), kechikkan: T('Kechikkan', 'Просрочено'), 'qisman-kechikkan': T('Qisman, kechikkan', 'Частично, просрочено') };
     var q = [[{ v: T('To\'lov grafigi', 'График платежей') + ' — ' + sh.raqam, s: 'sar' }], [],
       [{ v: T('Obyekt', 'Объект'), s: 'b' }, '', String(onNom(ob)).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")],
@@ -629,7 +629,7 @@
     return window.Hujjat.xlsxJadval({ nom: sh.raqam, kenglik: [6, 13, 15, 15, 15, 20, 44], qatorlar: q, birlash: BL });
   }
   function grafikHujjat(sh) {   // tölov grafigi — PDF uçun (hujjat.js yordamçilari bilan, şunda sahifa ötişi va şrift boşqa hujjatlar bilan bir xil)
-    var h = window.Hujjat._h, p = h.p, ru = window.THtil === 'ru', T = function (uz, r) { return ru ? r : uz; }, h0 = M.holat(sh), ob = obyekt(sh.obyektId);
+    var h = window.Hujjat._h, p = h.p, ru = window.THtil === 'ru', T = function (uz, r) { return window.THtil === 'en' && window.THruEn ? window.THruEn(r) : ru ? r : uz; }, h0 = M.holat(sh), ob = obyekt(sh.obyektId);
     var HN = { tolangan: T('To\'langan', 'Оплачено'), qisman: T('Qisman to\'langan', 'Оплачено частично'), kutilmoqda: T('Kutilmoqda', 'Ожидается'), kechikkan: T('Kechikkan', 'Просрочено'), 'qisman-kechikkan': T('Qisman, kechikkan', 'Частично, просрочено') };
     var aslT = function (t) { return h.asl(String(t)); }, n = function (t) { return { t: aslT(fmt(t)), jc: 'right' }; };
     var obNom = String(onNom(ob)).replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
@@ -713,6 +713,11 @@
       if (h.qarz > 0) m += 'Просроченный платёж: ' + fmt(h.qarz) + ' сум.\n';
       if (k && (!h.qarz || k.sana >= M.bugun())) m += 'Следующий платёж: ' + sana(k.sana) + ' — ' + fmt(k.summa - k.tolandi) + ' сум.\n';
       m += 'Пожалуйста, оплатите вовремя.' + (men.fio ? '\nС уважением, ' + men.fio + (men.tel ? ', ' + men.tel : '') : '');
+    } else if (window.THtil === 'en') {
+      m = 'Hello' + (ism ? ', ' + ism : '') + '!\nRental agreement No. ' + sh.raqam + ' — ' + M.obyektNomi(ob) + '.\n';
+      if (h.qarz > 0) m += 'Overdue payment: ' + fmt(h.qarz) + ' UZS.\n';
+      if (k && (!h.qarz || k.sana >= M.bugun())) m += 'Next payment: ' + sana(k.sana) + ' — ' + fmt(k.summa - k.tolandi) + ' UZS.\n';
+      m += 'Please pay on time.' + (men.fio ? '\nKind regards, ' + men.fio + (men.tel ? ', ' + men.tel : '') : '');
     } else if (window.THyozuv) m = window.THyozuv(m);
     return m;
   }
@@ -932,8 +937,8 @@
       var f = AMAL[e.dataset.amal]; if (!f || TG_HUJ) return;
       TG_HUJ = e; try { f(e); } finally { TG_HUJ = null; }
     },
-    grafikPdf: function (e) { var sh = shartnoma(e.dataset.id); wordBer(faylNom(sh.raqam + (window.THtil === 'ru' ? ' grafik platezhey' : ' tolov grafigi')) + '.docx', grafikHujjat(sh), true); },
-    grafikExcel: function (e) { var sh = shartnoma(e.dataset.id); wordBer(faylNom(sh.raqam + (window.THtil === 'ru' ? ' grafik platezhey' : ' tolov grafigi')) + '.xlsx', grafikXlsx(sh), true); },
+    grafikPdf: function (e) { var sh = shartnoma(e.dataset.id); wordBer(faylNom(sh.raqam + (window.THtil === 'ru' ? ' grafik platezhey' : window.THtil === 'en' ? ' payment schedule' : ' tolov grafigi')) + '.docx', grafikHujjat(sh), true); },
+    grafikExcel: function (e) { var sh = shartnoma(e.dataset.id); wordBer(faylNom(sh.raqam + (window.THtil === 'ru' ? ' grafik platezhey' : window.THtil === 'en' ? ' payment schedule' : ' tolov grafigi')) + '.xlsx', grafikXlsx(sh), true); },
     menForma: function () { HMENYU = false; hisobChiz(); if (!kabinetOch('shaxs')) menForma(); },
     tolovYangi: function (e) { tolovForma(shartnoma(e.dataset.id)); },
     tolovQator: function (e) { tolovForma(shartnoma(e.dataset.id), Number(e.dataset.s) || 0); },
@@ -986,7 +991,7 @@
       B.obyektlar.forEach(function (o) { var r = M.obyektFoyda(B, o.id); ob.push([M.obyektNomi(o), (M.TURLAR[o.tur] || {}).nom || '', M.YONALISH[M.yon(o)], ism(o.egasi), bandMi(o) ? 'ijarada' : 'böş', S2(r.kirim), S2(r.chiqim), S2(r.xarajat), S2(r.foyda)]); });
       var hs = [['Sana', 'Obyekt', 'Turi', 'Davr / qaror', 'Kim tölaydi', 'Summa', 'Tölangan sana']];
       (B.hisoblar || []).forEach(function (h) { hs.push([sana(h.sana), M.obyektNomi(obyekt(h.obyektId)), htNom(h.tur), h.davr || '', hZimma(h), S2(h.summa), h.tolandi ? sana(h.tolandi) : 'tölanmagan']); });
-      var tr = window.THtil === 'ru' && window.THtarjima ? window.THtarjima : function (x) { return x; };
+      var tr = (window.THtil === 'ru' || window.THtil === 'en') && window.THtarjima ? window.THtarjima : function (x) { return x; };
       var r = function (a) { return a.map(function (q) { return q.map(function (c) { return typeof c === 'string' ? tr(c).replace(/ö/g, 'o\'').replace(/ğ/g, 'g\'').replace(/ş/g, 'sh').replace(/ç/g, 'ch').replace(/Ö/g, 'O\'').replace(/Ş/g, 'Sh').replace(/Ç/g, 'Ch') : c; }); }); };
       wordBer('THIjara hisobot ' + sana(bugun) + '.xlsx', Hujjat.xlsx([
         { nom: tr('Şartnomalar'), ustunlar: [10, 12, 8, 28, 22, 28, 16, 13, 13, 13, 12, 15, 15, 15, 15], qatorlar: r(sh) },
@@ -1034,7 +1039,7 @@
       saqla('Chegirma berildi: ' + fmt(v)); yop(); chiz();
     },
     wordEgalik: function (e) { var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh); d.sana = M.bugun(); d.jami = (sh.tolovlar || []).reduce(function (a, t) { return a + t.summa; }, 0) + H.T(sh.boshlangich || 0); wordBer(faylNom(sh.raqam + ' egalikka otkazish ' + M.obyektNomi(d.ob)) + '.docx', HJ().egalik(d)); },
-    qollanma: function () { wordBer(window.THtil === 'ru' ? 'THIjara rukovodstvo.docx' : 'THIjara qollanma.docx', HJ().qollanma(), true); },
+    qollanma: function () { wordBer(window.THtil === 'ru' ? 'THIjara rukovodstvo.docx' : window.THtil === 'en' ? 'THIjara user guide.docx' : 'THIjara qollanma.docx', HJ().qollanma(), true); },
     hisobMenyu: function () { HMENYU = !HMENYU; IMENYU = false; ilovaChiz(); hisobChiz(); },
     ilovaMenyu: function () { IMENYU = !IMENYU; HMENYU = false; hisobChiz(); ilovaChiz(); },
     hisobKir: function () {

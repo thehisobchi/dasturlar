@@ -93,7 +93,7 @@ ipcMain.handle('hisobKir', () => new Promise((tayyor) => {
     const b = u.searchParams.get('belgi') || '', h = u.searchParams.get('holat') || '';
     const ok = h.length === holat.length && crypto.timingSafeEqual(Buffer.from(h), Buffer.from(holat)) && /^q_[0-9a-f]{64}$/.test(b);
     res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    res.end(ok ? BET('✓ THIjara’ga kirdingiz', 'Dasturga qayting. Bu sahifani yopişingiz mumkin.') : BET('Kirib bölmadi', 'Dasturda «Kiriş»ni qayta bosing.'));
+    res.end(ok ? BET('✓ THIjara’ga kirdingiz', 'Dasturga qayting. Bu sahifani yopişingiz mumkin.<br><br>Дастурга қайтинг. · Вернитесь в программу. · Return to the program.') : BET('Kirib bölmadi', 'Dasturda «Kiriş»ni qayta bosing.<br><br>Дастурда «Кириш»ни қайта босинг. · Нажмите «Войти» в программе ещё раз. · Press “Sign in” in the program again.'));
     if (ok) { kirishYop({ belgi: b }); if (oyna) { if (oyna.isMinimized()) oyna.restore(); oyna.show(); oyna.focus(); } }
   });
   server.on('error', () => kirishYop({ xato: 'server' }));
@@ -118,7 +118,7 @@ const diskKirish = (hint) => new Promise((tayyor) => {
     const t = u.searchParams.get('token') || '', h = u.searchParams.get('holat') || '', mud = Math.max(60, Math.min(3600, Number(u.searchParams.get('muddat')) || 3600));
     const ok = h.length === holat.length && crypto.timingSafeEqual(Buffer.from(h), Buffer.from(holat)) && /^[\w.\-~+/]{20,4096}$/.test(t);
     res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    res.end(ok ? BET('✓ Google Disk ulandi', 'Dasturga qayting — zaxira saqlanmoqda. Bu sahifani yopişingiz mumkin.') : BET('Ulab bölmadi', 'Dasturda tugmani qayta bosing.'));
+    res.end(ok ? BET('✓ Google Disk ulandi', 'Dasturga qayting — zaxira saqlanmoqda. Bu sahifani yopişingiz mumkin.<br><br>Google Диск уланди. · Google Диск подключён. · Google Drive connected.') : BET('Ulab bölmadi', 'Dasturda tugmani qayta bosing.<br><br>Дастурда тугмани қайта босинг. · Нажмите кнопку в программе ещё раз. · Press the button in the program again.'));
     if (ok) { diskYop({ token: t, muddat: mud }); if (oyna) { if (oyna.isMinimized()) oyna.restore(); oyna.show(); oyna.focus(); } }
   });
   server.on('error', () => diskYop({ xato: 'server' }));

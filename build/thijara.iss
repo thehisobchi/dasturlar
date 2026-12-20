@@ -34,11 +34,13 @@ ShowLanguageDialog=yes
 Name: "uz"; MessagesFile: "Uzbek-lotin.isl"
 Name: "kr"; MessagesFile: "Uzbek-kirill.isl"
 Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
+Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
 uz.Och=THIjara’ni hozir oçiş
 kr.Och=THIjara’ни ҳозир очиш
 ru.Och=Открыть THIjara сейчас
+en.Och=Open THIjara now
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
