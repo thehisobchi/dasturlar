@@ -1,0 +1,47 @@
+; THIjara o'rnatuvchisi (Inno Setup 6) — THE HISOBCHI. Foydalanuvchi papkasiga o'rnatiladi (administrator ruxsati shart emas).
+#ifndef APPVER
+  #define APPVER "1.0.0"
+#endif
+
+[Setup]
+AppId={{4F1C2A7E-9B3D-4E61-A8C5-3D7E2B9F1A60}
+AppName=THIjara
+AppVersion={#APPVER}
+AppVerName=THIjara {#APPVER}
+AppPublisher=THE HISOBCHI
+AppPublisherURL=https://thehisobchi.uz/ijara.html
+AppSupportURL=https://t.me/TheHisobchiAloqaBot
+AppUpdatesURL=https://thehisobchi.uz/ijara.html
+DefaultDirName={localappdata}\Programs\THIjara
+DefaultGroupName=THIjara
+DisableProgramGroupPage=yes
+DisableDirPage=yes
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir=..\out
+OutputBaseFilename=THIjara-Ornatish
+SetupIconFile=thijara.ico
+UninstallDisplayIcon={app}\THIjara.exe
+UninstallDisplayName=THIjara
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+CloseApplications=yes
+ShowLanguageDialog=no
+
+[Languages]
+Name: "uz"; MessagesFile: "Uzbek.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[Files]
+Source: "..\dist\THIjara\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{autoprograms}\THIjara"; Filename: "{app}\THIjara.exe"; AppUserModelID: "uz.thehisobchi.thijara"
+Name: "{autodesktop}\THIjara"; Filename: "{app}\THIjara.exe"; AppUserModelID: "uz.thehisobchi.thijara"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\THIjara.exe"; Description: "THIjara'ni hozir ochish"; Flags: nowait postinstall skipifsilent

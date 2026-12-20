@@ -1,0 +1,55 @@
+name: THIjara o'rnatuvchisi
+on:
+  workflow_dispatch:
+    inputs:
+      versiya:
+        description: "versiya (masalan 1.0.1)"
+        required: true
+        default: "1.0.0"
+  push:
+    paths: ["thijara/**", "build/thijara.iss", ".github/workflows/thijara.yml"]
+permissions:
+  contents: write
+env:
+  ELECTRON: "38.2.0"
+jobs:
+  yasash:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Versiya
+        run: |
+          V="${{ inputs.versiya }}"; [ -n "$V" ] || V=$(node -p "require('./thijara/app/package.json').version")
+          echo "V=$V" >> $GITHUB_ENV
+      - name: Electron va rcedit
+        run: |
+          curl -sSL -o e.zip "https://github.com/electron/electron/releases/download/v$ELECTRON/electron-v$ELECTRON-win32-x64.zip"
+          mkdir -p dist/THIjara && unzip -q e.zip -d dist/THIjara
+          rm -f dist/THIjara/resources/default_app.asar
+          mv dist/THIjara/electron.exe dist/THIjara/THIjara.exe
+          mkdir -p dist/THIjara/resources/app && cp -r thijara/app/* dist/THIjara/resources/app/
+          node -e "const f='dist/THIjara/resources/app/package.json',p=require('./'+f);p.version=process.env.V;require('fs').writeFileSync(f,JSON.stringify(p))"
+          curl -sSL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
+          ./rcedit.exe dist/THIjara/THIjara.exe --set-icon build/thijara.ico --set-version-string FileDescription THIjara --set-version-string ProductName THIjara --set-version-string CompanyName "THE HISOBCHI" --set-version-string LegalCopyright "THE HISOBCHI" --set-version-string OriginalFilename THIjara.exe --set-file-version "$V" --set-product-version "$V"
+      - name: O'rnatuvchi (Inno Setup)
+        run: |
+          ISCC=$(ls /c/Program\ Files*/Inno\ Setup*/ISCC.exe 2>/dev/null | tail -1)
+          if [ -z "$ISCC" ]; then choco install innosetup -y --no-progress > /dev/null; ISCC=$(ls /c/Program\ Files*/Inno\ Setup*/ISCC.exe | tail -1); fi
+          "$ISCC" //DAPPVER=$V build/thijara.iss
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: THIjara-Ornatish
+          path: out/THIjara-Ornatish.exe
+      - name: Reliz
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # doimiy «thijara» relizi: sayt havolasi o'zgarmaydi, fayl har safar yangilanadi
+          gh release view thijara >/dev/null 2>&1 || gh release create thijara --title "THIjara" --notes "THIjara — Windows 10/11 (64-bit). O'rnatish yo'riqnomasi: https://thehisobchi.uz/ornatish.html"
+          gh release upload thijara out/THIjara-Ornatish.exe --clobber
+          gh release edit thijara --title "THIjara $V" --notes "THIjara $V — Windows 10/11 (64-bit). O'rnatish yo'riqnomasi: https://thehisobchi.uz/ornatish.html"
