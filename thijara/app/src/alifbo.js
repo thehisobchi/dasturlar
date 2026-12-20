@@ -22,6 +22,7 @@
     if (!s || !BOR.test(s)) return s;
     return s.replace(/[^\s<>&;,()\[\]{}«»“”"!?:—–·…+=*|]+/g, soz);
   }
+  window.THyangi = matn;   // Word hujjatlar uçun ham (tarjima.js THyozuv)
   var TEGYOQ = { SCRIPT:1, STYLE:1, TEXTAREA:1, INPUT:1, CODE:1, PRE:1 };
   function ruxsat(el) {
     for (; el && el.nodeType === 1; el = el.parentNode) {

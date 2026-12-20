@@ -1,4 +1,4 @@
-; THIjara o'rnatuvchisi (Inno Setup 6) — THE HISOBCHI. Foydalanuvchi papkasiga o'rnatiladi (administrator ruxsati shart emas).
+﻿; THIjara o'rnatuvchisi (Inno Setup 6) — THE HISOBCHI. Foydalanuvchi papkasiga o'rnatiladi (administrator ruxsati shart emas).
 #ifndef APPVER
   #define APPVER "1.0.0"
 #endif
@@ -28,10 +28,17 @@ Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 CloseApplications=yes
-ShowLanguageDialog=no
+ShowLanguageDialog=yes
 
 [Languages]
-Name: "uz"; MessagesFile: "Uzbek.isl"
+Name: "uz"; MessagesFile: "Uzbek-lotin.isl"
+Name: "kr"; MessagesFile: "Uzbek-kirill.isl"
+Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
+
+[CustomMessages]
+uz.Och=THIjara’ni hozir oçiş
+kr.Och=THIjara’ни ҳозир очиш
+ru.Och=Открыть THIjara сейчас
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
@@ -44,4 +51,4 @@ Name: "{autoprograms}\THIjara"; Filename: "{app}\THIjara.exe"; AppUserModelID: "
 Name: "{autodesktop}\THIjara"; Filename: "{app}\THIjara.exe"; AppUserModelID: "uz.thehisobchi.thijara"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\THIjara.exe"; Description: "THIjara'ni hozir ochish"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\THIjara.exe"; Description: "{cm:Och}"; Flags: nowait postinstall skipifsilent

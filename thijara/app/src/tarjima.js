@@ -3,11 +3,11 @@
 // Foydalanuvçi kiritgan matnlar (data-asl) özgarmaydi. Til: localStorage 'thijaraTil' = 'ru' | 'uz'.
 (function () {
   'use strict';
-  // Tillar: uz — özbek (yangi lotin, standart), lotin — özbek (rasmiy lotin), kiril — özbek (kirill), ru — rus
-  var til; try { til = localStorage.getItem('thijaraTil') || 'uz'; } catch (e) { til = 'uz'; }
+  // Tillar (2026-12-20, Bratan qarori — faqat uçta): uz — Lotin (özbek), kiril — Kirill (özbek), ru — Русский. Eski lotin olib taşlandi.
+  var til; try { til = localStorage.getItem('thijaraTil') || 'uz'; if (til === 'lotin') { til = 'uz'; localStorage.setItem('thijaraTil', 'uz'); localStorage.removeItem('thAlifbo'); } } catch (e) { til = 'uz'; }
   // Saytdan kelganda (?til=ru|lotin|kiril|uz) — birinchi ochilişda shu til tanlanadi
-  try { var qt = new URLSearchParams(location.search).get('til'); if (qt && ['uz', 'lotin', 'kiril', 'ru'].indexOf(qt) >= 0 && !localStorage.getItem('thijaraTil')) { localStorage.setItem('thijaraTil', qt); til = qt; } } catch (e) {}
-  if (['uz', 'lotin', 'kiril', 'ru'].indexOf(til) < 0) til = 'uz';
+  try { var qt = new URLSearchParams(location.search).get('til'); if (qt === 'lotin') qt = 'uz'; if (qt && ['uz', 'kiril', 'ru'].indexOf(qt) >= 0 && !localStorage.getItem('thijaraTil')) { localStorage.setItem('thijaraTil', qt); til = qt; } } catch (e) {}
+  if (['uz', 'kiril', 'ru'].indexOf(til) < 0) til = 'uz';
   window.THtil = til;
   document.documentElement.lang = til === 'ru' ? 'ru' : til === 'kiril' ? 'uz-Cyrl' : 'uz';
   // Yangi lotin -> rasmiy lotin (oʻ, gʻ, sh, ch)
@@ -34,7 +34,8 @@
     return katta ? r.toUpperCase() : r;
   }
   function kiril(s) { return rasmiy(s).replace(/[A-Za-zʻ]+(?:['’][A-Za-zʻ]+)*/g, kirSoz); }
-  window.THyozuv = til === 'kiril' ? kiril : til === 'lotin' ? rasmiy : null;   // Word hujjatlar uchun
+  // Word hujjatlar ham tanlangan yozuvda (2026-12-20): lotin — yangi alifboda (alifbo.js dagi THyangi), kirill — kirillda
+  window.THyozuv = til === 'kiril' ? kiril : til === 'uz' ? function (q) { return window.THyangi ? window.THyangi(q) : q; } : null;
   if (til === 'uz') { try { localStorage.removeItem('thAlifbo'); } catch (e) {} return; }
   try { localStorage.setItem('thAlifbo', 'eski'); } catch (e) {}   // yangi lotin ögirgichi bu tillarda kerak emas
 

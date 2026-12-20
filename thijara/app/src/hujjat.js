@@ -1,6 +1,6 @@
 // THIjara — Word (.docx) hujjatlar: ijara şartnomasi (tölov jadvali ilovasi bilan) va topşiriş-qabul dalolatnomasi.
 // Kutubxonasiz: WordprocessingML qöl bilan yoziladi va ZIP (siqmasdan, "stored") ga yig'iladi.
-// Rasmiy hujjat matni hozirgi rasmiy lotin yozuvida (o', g', sh, ch) — interfeys alifbosi bu yerga ta'sir qilmaydi.
+// Hujjat matni manbada rasmiy lotin yozuvida (o', g', sh, ch) yozilgan; chiqishda tanlangan yozuvga ögiriladi: lotin — yangi alifbo, kirill yoki rus (2026-12-20).
 (function (root) {
   'use strict';
 
@@ -274,7 +274,7 @@
   function qollanma() {
     return qollanmaQur(['THIJARA — FOYDALANUVCHI QO\'LLANMASI',
       ['Dastur nima qiladi', ['THIjara — ijaraga beruvchi va ijarachi uchun bitta universal dastur: transport, turar joy, noturar joy va yer, texnika va buyumlar ijarasi hisobini yuritadi.', 'Siz ham ijaraga bera olasiz, ham o\'zingiz ijaraga olgan narsalaringizni yuritasiz — ikkalasi bitta kabinetda.', 'Barcha ma\'lumot kompyuteringizda saqlanadi, internet shart emas.']],
-      ['Ishni boshlash', ['Sozlamalarda ismingiz yoki korxona nomini va rekvizitlaringizni kiriting — ular Word shartnoma va dalolatnomalarga avtomatik yoziladi.', 'Keraksiz yo\'nalishlarni o\'chirib qo\'ying — ro\'yxatlar soddalashadi (ma\'lumot o\'chmaydi).', 'Interfeys tilini tanlang: o\'zbekcha (yangi lotin, lotin, kirill) yoki ruscha. Hujjatlar ham shu yozuvda chiqadi.']],
+      ['Ishni boshlash', ['Sozlamalarda ismingiz yoki korxona nomini va rekvizitlaringizni kiriting — ular Word shartnoma va dalolatnomalarga avtomatik yoziladi.', 'Keraksiz yo\'nalishlarni o\'chirib qo\'ying — ro\'yxatlar soddalashadi (ma\'lumot o\'chmaydi).', 'Interfeys tilini tanlang: lotin (o\'zbek), kirill (o\'zbek) yoki ruscha. Hujjatlar ham shu yozuvda chiqadi.']],
       ['Obyekt qo\'shish', ['«Obyektlar» → «+ Obyekt». Turini tanlang: har bir turda o\'ziga kerakli maydonlar chiqadi (davlat raqami, kadastr, IMEI va h.k.).', 'Obyekt boshqa odamniki bo\'lsa va siz uni boshqarsangiz, «Egasi» qatorida o\'sha odamni tanlang va komissiyangizni kiriting — egalar bilan hisob «Hisobotlar»da avtomatik chiqadi.', 'Olgan joyingizni qismlarga bo\'lib bermoqchi bo\'lsangiz, obyekt kartasida «+ Bo\'lak (subijara)» tugmasini bosing — foyda «Hisobotlar»da ko\'rinadi.', 'Har obyektga 8 tagacha rasm qo\'shish mumkin.']],
       ['Shartnoma tuzish', ['Obyekt kartasida yoki «Shartnomalar»da «+ Shartnoma». Yo\'nalish: «Men ijaraga beraman» yoki «Men ijaraga olaman».', 'Oddiy ijara: oylik, haftalik yoki kunlik; kunlik/haftalik ijarada butun muddat uchun bir martada to\'lash mumkin.', 'Vikup: narx, boshlang\'ich to\'lov va ustama kiritiladi, oylik to\'lov yaxlitlanadi, qoldiq oxirgi (yoki birinchi) oyga tushadi. Jadval formaning o\'zida darhol ko\'rinadi.', 'Dasturda penya va foiz yo\'q: kechikkanda ham summa oshmaydi.']],
       ['To\'lovlar', ['«+ To\'lov» — summa istalgancha bo\'lishi mumkin: kam yoki ko\'p to\'lov eng eski to\'lanmagan oydan boshlab taqsimlanadi, ortiqchasi avans bo\'ladi.', 'Har bir to\'lovga kvitansiya (Word, ikki nusxa) chiqarish mumkin.', 'Bosh sahifada muddati o\'tganlar, 7 kun ichida to\'lanadiganlar va sizning to\'lovlaringiz turadi. «Eslatma» tugmasi ijarachiga tayyor xabar beradi (Telegram, SMS yoki nusxa).']],
