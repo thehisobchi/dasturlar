@@ -740,7 +740,8 @@
   var BOSHLANDI = false;
   function darvoza() {
     var J = $('ilova'); if (!J) return;
-    J.innerHTML = '<div class="panel darvoza"><h1>THIjara\'ga xuş kelibsiz</h1><p>Ma\'lumotlaringizni köriş uçun THE HISOBCHI hisobingizga kiring. Bitta kompyuterda bir neçta kişi işlasa, har kim faqat öz obyekt va şartnomalarini köradi.</p>' +
+    document.body.classList.add('darvozada');   // kirilmaguncha «+ Yangi» va böş bölimlar körinmaydi
+    J.innerHTML = '<div class="panel darvoza"><img class="darvoza-b" src="belgi.svg" alt="" width="64" height="64"><h1>THIjara\'ga xuş kelibsiz</h1><p>Ma\'lumotlaringizni köriş uçun THE HISOBCHI hisobingizga kiring. Bitta kompyuterda bir neçta kişi işlasa, har kim faqat öz obyekt va şartnomalarini köradi.</p>' +
       '<div class="tugmalar"><button class="btn" data-act="hisobKir"' + (KIRMOQDA ? ' disabled' : '') + '>' + (KIRMOQDA ? 'Kutilmoqda…' : 'THE HISOBCHI hisobi bilan kiriş') + '</button></div>' +
       '<p class="izoh">Ma\'lumotlar şu qurilmada saqlanadi, hisobga yuborilmaydi.</p></div>';
   }
