@@ -223,7 +223,7 @@
   // ---------- sozlamalar ----------
   function sozlama() {
     var s = B.sozlama;
-    return '<h1>Sozlamalar</h1><div class="panel" style="padding:14px 16px"><label class="m"><span>Interfeys tili</span><select data-til>' + [['uz', 'Lotin (özbek)'], ['kiril', 'Кирилл (ўзбек)'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<option value="' + t[0] + '"' + ((window.THtil || 'uz') === t[0] ? ' selected' : '') + ' data-asl>' + t[1] + '</option>'; }).join('') + '</select></label></div><div class="panel" style="padding:14px 16px"><label class="m"><span>Ismingiz yoki korxona nomi (bosh sahifada körinadi)</span><input data-soz="ism" value="' + esc(s.ism) + '"></label>' +
+    return '<h1>Sozlamalar</h1><div class="panel" style="padding:14px 16px"><label class="m"><span>Interfeys tili</span><select data-til>' + [['uz', 'Özbekça (lotin)'], ['kiril', 'Ўзбекча (кирилл)'], ['ru', 'Русский'], ['en', 'English']].map(function (t) { return '<option value="' + t[0] + '"' + ((window.THtil || 'uz') === t[0] ? ' selected' : '') + ' data-asl>' + t[1] + '</option>'; }).join('') + '</select></label></div><div class="panel" style="padding:14px 16px"><label class="m"><span>Ismingiz yoki korxona nomi (bosh sahifada körinadi)</span><input data-soz="ism" value="' + esc(s.ism) + '"></label>' +
       rekvizitBlok() +
       '<label class="m"><span>Vikupda standart yaxlitlaş qadami</span><select data-soz="qadam">' + [1, 10, 100, 1000, 10000].map(function (q) { return '<option value="' + q + '"' + (Number(s.qadam) === q ? ' selected' : '') + '>' + q.toLocaleString('ru-RU').replace(/ /g, ' ') + '</option>'; }).join('') + '</select></label>' +
       '<div class="izoh" style="margin:6px 0">Qaysi yönalişlar bilan işlaysiz? Keraksizlari yaşiriladi (ma\'lumotlar öçmaydi).</div>' + Object.keys(M.YONALISH).map(function (k) { return '<label class="ch"><input type="checkbox" data-yon="' + k + '"' + (yonOn(k) ? ' checked' : '') + '> ' + M.YONALISH[k] + '</label>'; }).join('') + '</div>' +
@@ -545,6 +545,20 @@
   }
 
   // ---------- Word hujjatlar ----------
+  // Rasmiy hujjat davlat tilida bölişi şart («Davlat tili haqida»gi Qonun, 10-modda): dastur tili ruscha/inglizça bölsa —
+  // avval özbekça (yangi alifbo) asosiy matn, keyin yangi sahifadan tanlangan tildagi tarjima (2026-12-21, Bratan)
+  function ikkiTil(nom, d) {
+    var t = window.THtil, H = window.Hujjat;
+    if ((t !== 'ru' && t !== 'en') || !H || !H[nom] || !HJ()[nom] || HJ() === H) return HJ()[nom](d);
+    var eskiY = window.THyozuv, uz, tr;
+    window.THfaqatTana = true;
+    try { window.THyozuv = window.THyangi || null; uz = H[nom](d); window.THyozuv = eskiY; tr = HJ()[nom](d); }
+    finally { window.THfaqatTana = false; window.THyozuv = eskiY; }
+    var p = H._h.p, ru = t === 'ru';
+    return H._h.hujjat(uz + '<w:p><w:r><w:br w:type="page"/></w:r></w:p>' +
+      p(ru ? 'ПЕРЕВОД НА РУССКИЙ ЯЗЫК' : 'ENGLISH TRANSLATION', { jc: 'center', b: true, after: 40 }) +
+      p(ru ? 'Основным является текст на узбекском языке (выше).' : 'The Uzbek text above is the governing version.', { jc: 'center', i: true, sz: 20, after: 240 }) + tr);
+  }
   function HJ() { return window.THtil === 'ru' && window.HujjatRu ? window.HujjatRu : window.THtil === 'en' && window.HujjatEn ? window.HujjatEn : window.Hujjat; }
   // Shaxsiy ma'lumotlarim (rekvizitlar): Sozlamalarda ham, hisob menyusida ham bir xil maydonlar (2026-12-19)
   // Sozlamalardagi rekvizitlar: hisobga kirilgan bölsa — faqat körsatiladi, özgartiriş kabinetda (kabinet hamma joyda bitta); hisobsiz — şu yerda tahrirlanadi
@@ -1005,7 +1019,7 @@
       d.t = L.filter(function (x) { return x.id === e.dataset.id; })[0]; d.tartib = L.indexOf(d.t) + 1;
       var oldin = L.slice(0, d.tartib).reduce(function (a, x) { return a + x.summa; }, 0);
       d.qoldiq = Math.max(0, (sh.jadval || []).reduce(function (a, r) { return a + r.summa; }, 0) - oldin);
-      wordBer(faylNom(sh.raqam + ' kvitansiya ' + d.tartib + ' ' + d.t.sana) + '.docx', HJ().kvitansiya(d));
+      wordBer(faylNom(sh.raqam + ' kvitansiya ' + d.tartib + ' ' + d.t.sana) + '.docx', ikkiTil('kvitansiya', d));
     },
     wordAkt: function (e) {
       var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh), bugun = M.bugun(), Q = [];
@@ -1013,7 +1027,7 @@
       (sh.tolovlar || []).forEach(function (t) { Q.push({ sana: t.sana, mazmun: 'To\'lov qabul qilindi', tolandi: t.summa }); });
       Q.sort(function (a, b) { return a.sana < b.sana ? -1 : a.sana > b.sana ? 1 : (a.hisoblandi ? -1 : 1); });
       d.qatorlar = Q; d.sana = bugun;
-      wordBer(faylNom(sh.raqam + ' solishtirish dalolatnomasi ' + bugun) + '.docx', HJ().akt(d));
+      wordBer(faylNom(sh.raqam + ' solishtirish dalolatnomasi ' + bugun) + '.docx', ikkiTil('akt', d));
     },
     shUzayt: function (e) { var sh = shartnoma(e.dataset.id), dv = sh.davr || 'oy'; och('<h1>Şartnomani uzaytiriş — ' + ue(sh.raqam) + '</h1><p class="izoh">Hozir ' + (sh.tugashSana ? sana(sh.tugashSana) + ' da tugaydi' : 'tugaş sanasi belgilanmagan') + '. Qöşimça tölovlar jadval oxiriga qöşiladi, avvalgi tölovlar özgarmaydi.</p><div class="ustun2">' + fld('n', 'Qança ' + { oy: 'oyga', hafta: 'haftaga', kun: 'kunga' }[dv] + ' uzaytiriladi', '', 'number', ' min="1"') + fld('narx', 'Bir ' + { oy: 'oy', hafta: 'hafta', kun: 'kun' }[dv] + ' uchun narx', sh.oylik, 'text', ' inputmode="decimal"') + '</div><div class="tugmalar"><button class="btn ghost" data-act="yop">Bekor qiliş</button><button class="btn" data-act="shUzaytOk" data-id="' + sh.id + '">Uzaytiriş</button></div>'); },
     shUzaytOk: function (e) {
@@ -1038,7 +1052,7 @@
       (sh.chegirmalar = sh.chegirmalar || []).push({ sana: M.bugun(), summa: v, izoh: qiymat('izoh') });
       saqla('Chegirma berildi: ' + fmt(v)); yop(); chiz();
     },
-    wordEgalik: function (e) { var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh); d.sana = M.bugun(); d.jami = (sh.tolovlar || []).reduce(function (a, t) { return a + t.summa; }, 0) + H.T(sh.boshlangich || 0); wordBer(faylNom(sh.raqam + ' egalikka otkazish ' + M.obyektNomi(d.ob)) + '.docx', HJ().egalik(d)); },
+    wordEgalik: function (e) { var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh); d.sana = M.bugun(); d.jami = (sh.tolovlar || []).reduce(function (a, t) { return a + t.summa; }, 0) + H.T(sh.boshlangich || 0); wordBer(faylNom(sh.raqam + ' egalikka otkazish ' + M.obyektNomi(d.ob)) + '.docx', ikkiTil('egalik', d)); },
     qollanma: function () { wordBer(window.THtil === 'ru' ? 'THIjara rukovodstvo.docx' : window.THtil === 'en' ? 'THIjara user guide.docx' : 'THIjara qollanma.docx', HJ().qollanma(), true); },
     hisobMenyu: function () { HMENYU = !HMENYU; IMENYU = false; ilovaChiz(); hisobChiz(); },
     ilovaMenyu: function () { IMENYU = !IMENYU; HMENYU = false; hisobChiz(); ilovaChiz(); },
@@ -1059,8 +1073,8 @@
     eskiOl: function () { Store.eskiOl().then(function (r) { if (r && r.ok) location.reload(); else { yop(); xabar(r && r.xato === 'band' ? 'Hisobingizda allaqaçon ma\'lumot bor' : 'Biriktirib bölmadi'); } }).catch(function (e) { xabar('Biriktirib bölmadi: ' + e.message); }); },
     eskiRad: function () { B.eskiRad = 1; saqla(); yop(); },
     chop: function () { window.print(); },
-    wordSh: function (e) { var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh); wordBer(faylNom(sh.raqam + ' shartnoma ' + (d.oluvchi.fio || '') + ' ' + M.obyektNomi(d.ob)) + '.docx', HJ().shartnoma(d)); },
-    wordDal: function (e) { var sh = shartnoma(e.dataset.sh), d = hujjatMalumot(sh); d.dal = (sh.dalolatnomalar || []).filter(function (x) { return x.id === e.dataset.id; })[0]; wordBer(faylNom(sh.raqam + ' dalolatnoma ' + d.dal.sana + ' ' + M.obyektNomi(d.ob)) + '.docx', HJ().dalolatnoma(d)); },
+    wordSh: function (e) { var sh = shartnoma(e.dataset.id), d = hujjatMalumot(sh); wordBer(faylNom(sh.raqam + ' shartnoma ' + (d.oluvchi.fio || '') + ' ' + M.obyektNomi(d.ob)) + '.docx', ikkiTil('shartnoma', d)); },
+    wordDal: function (e) { var sh = shartnoma(e.dataset.sh), d = hujjatMalumot(sh); d.dal = (sh.dalolatnomalar || []).filter(function (x) { return x.id === e.dataset.id; })[0]; wordBer(faylNom(sh.raqam + ' dalolatnoma ' + d.dal.sana + ' ' + M.obyektNomi(d.ob)) + '.docx', ikkiTil('dalolatnoma', d)); },
     tasdiqOk: function () { var f = tasdiq.ok; tasdiq.ok = null; if (f) f(); },
     sinxYoq: function (e) { sinxUmumiy(!!e.checked); },
     sinxBoshla: function () { sinxUmumiy(true); },
