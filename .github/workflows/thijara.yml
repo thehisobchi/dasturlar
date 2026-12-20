@@ -1,4 +1,4 @@
-name: THIjara o'rnatuvchisi
+name: THIjara örnatuvçisi
 on:
   workflow_dispatch:
     inputs:
@@ -34,7 +34,7 @@ jobs:
           node -e "const f='dist/THIjara/resources/app/package.json',p=require('./'+f);p.version=process.env.V;require('fs').writeFileSync(f,JSON.stringify(p))"
           curl -sSL -o rcedit.exe https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe
           ./rcedit.exe dist/THIjara/THIjara.exe --set-icon build/thijara.ico --set-version-string FileDescription THIjara --set-version-string ProductName THIjara --set-version-string CompanyName "THE HISOBCHI" --set-version-string LegalCopyright "THE HISOBCHI" --set-version-string OriginalFilename THIjara.exe --set-file-version "$V" --set-product-version "$V"
-      - name: O'rnatuvchi (Inno Setup)
+      - name: Örnatuvçi (Inno Setup)
         run: |
           ISCC=$(ls /c/Program\ Files*/Inno\ Setup*/ISCC.exe 2>/dev/null | tail -1)
           if [ -z "$ISCC" ]; then choco install innosetup -y --no-progress > /dev/null; ISCC=$(ls /c/Program\ Files*/Inno\ Setup*/ISCC.exe | tail -1); fi
@@ -45,11 +45,10 @@ jobs:
           name: THIjara-Ornatish
           path: out/THIjara-Ornatish.exe
       - name: Reliz
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           # doimiy «thijara» relizi: sayt havolasi o'zgarmaydi, fayl har safar yangilanadi
-          gh release view thijara >/dev/null 2>&1 || gh release create thijara --title "THIjara" --notes "THIjara — Windows 10/11 (64-bit). O'rnatish yo'riqnomasi: https://thehisobchi.uz/ornatish.html"
+          gh release view thijara >/dev/null 2>&1 || gh release create thijara --title "THIjara" --notes "THIjara — Windows 10/11 (64-bit). Örnatiş yöriqnomasi: https://thehisobchi.uz/ornatish.html"
           gh release upload thijara out/THIjara-Ornatish.exe --clobber
-          gh release edit thijara --title "THIjara $V" --notes "THIjara $V — Windows 10/11 (64-bit). O'rnatish yo'riqnomasi: https://thehisobchi.uz/ornatish.html"
+          gh release edit thijara --title "THIjara $V" --notes "THIjara $V — Windows 10/11 (64-bit). Örnatiş yöriqnomasi: https://thehisobchi.uz/ornatish.html"

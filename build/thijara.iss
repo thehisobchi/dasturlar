@@ -1,4 +1,4 @@
-﻿; THIjara o'rnatuvchisi (Inno Setup 6) — THE HISOBCHI. Foydalanuvchi papkasiga o'rnatiladi (administrator ruxsati shart emas).
+﻿; THIjara örnatuvçisi (Inno Setup 6) — THE HISOBCHI. Foydalanuvçi papkasiga örnatiladi (administrator ruxsati şart emas).
 #ifndef APPVER
   #define APPVER "1.0.0"
 #endif

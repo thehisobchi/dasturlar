@@ -1,9 +1,11 @@
-# THE HISOBCHI dasturlari — Windows o'rnatuvchilari
+# THE HISOBCHI dasturlari — Windows örnatuvçilari
 
-Bu omborda THE HISOBCHI dasturlarining Windows o'rnatuvchilari yig'iladi va «Releases» bo'limida e'lon qilinadi.
+Bu omborda THE HISOBCHI dasturlarining Windows örnatuvçilari yiğiladi va «Releases» bölimida e’lon qilinadi.
 
 - **THIjara** — ijara hisobi: https://thehisobchi.uz/ijara.html
-- O'rnatish yo'riqnomasi: https://thehisobchi.uz/ornatish.html
+- Örnatiş yöriqnomasi: https://thehisobchi.uz/ornatish.html
 
-Yuklab olish havolasi (har doim eng oxirgi versiya):
+Yuklab oliş havolasi (doim eng oxirgi versiya):
 https://github.com/thehisobchi/dasturlar/releases/download/thijara/THIjara-Ornatish.exe
+
+Örnatuvçi uç tilda: Lotin (özbek), Кирилл (ўзбек), Русский.
