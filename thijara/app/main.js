@@ -122,10 +122,13 @@ const diskKirish = (hint) => new Promise((tayyor) => {
     if (ok) { diskYop({ token: t, muddat: mud }); if (oyna) { if (oyna.isMinimized()) oyna.restore(); oyna.show(); oyna.focus(); } }
   });
   server.on('error', () => diskYop({ xato: 'server' }));
-  server.listen(0, '127.0.0.1', () => {
+  server.listen(0, '127.0.0.1', async () => {
     disk = { server, tayyor, taymer: setTimeout(() => diskYop({ xato: 'muddat' }), 10 * 60 * 1000) };
     hint = /^[^\s@<>"'&?#]+@[^\s@<>"'&?#]+$/.test(String(hint || '')) ? String(hint) : '';   // qaysi poçtaning Diskiga (kabinetda tanlangan)
-    shell.openExternal(`https://thehisobchi.uz/thijara/disk.html?port=${server.address().port}&holat=${holat}` + (hint ? '&hint=' + encodeURIComponent(hint) : ''));
+    let til = '';   // ruxsat sahifasi dastur tilida oçilsin (2026-12-21)
+    try { if (oyna && !oyna.isDestroyed()) til = String(await oyna.webContents.executeJavaScript("localStorage.getItem('thijaraTil') || ''", true) || ''); } catch (e) {}
+    if (!['uz', 'kiril', 'ru', 'en'].includes(til)) til = '';
+    shell.openExternal(`https://thehisobchi.uz/thijara/disk.html?port=${server.address().port}&holat=${holat}` + (hint ? '&hint=' + encodeURIComponent(hint) : '') + (til ? '&til=' + til : ''));
   });
 });
 ipcMain.handle('diskKir', (e, hint) => diskKirish(hint));
