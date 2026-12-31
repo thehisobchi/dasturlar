@@ -5,9 +5,9 @@
 
 [Setup]
 AppId={{4F1C2A7E-9B3D-4E61-A8C5-3D7E2B9F1A60}
-AppName=THIjara
+AppName=THE HISOBCHI Ijara
 AppVersion={#APPVER}
-AppVerName=THIjara {#APPVER}
+AppVerName=THE HISOBCHI Ijara {#APPVER}
 AppPublisher=THE HISOBCHI
 AppPublisherURL=https://thehisobchi.uz/ijara.html
 AppSupportURL=https://t.me/TheHisobchiAloqaBot
@@ -23,7 +23,7 @@ OutputDir=..\out
 OutputBaseFilename=THIjara-Ornatish
 SetupIconFile=thijara.ico
 UninstallDisplayIcon={app}\THIjara.exe
-UninstallDisplayName=THIjara
+UninstallDisplayName=THE HISOBCHI Ijara
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -37,10 +37,10 @@ Name: "ru"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "en"; MessagesFile: "compiler:Default.isl"
 
 [CustomMessages]
-uz.Och=THIjara’ni hozir oçiş
-kr.Och=THIjara’ни ҳозир очиш
-ru.Och=Открыть THIjara сейчас
-en.Och=Open THIjara now
+uz.Och=THE HISOBCHI Ijara’ni hozir oçiş
+kr.Och=THE HISOBCHI Ijara’ни ҳозир очиш
+ru.Och=Открыть THE HISOBCHI Ijara сейчас
+en.Och=Open THE HISOBCHI Ijara now
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"

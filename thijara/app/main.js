@@ -70,7 +70,7 @@ function yorliqlar() {
   if (process.platform !== 'win32') return;
   const belgi = path.join(papka, 'yorliq-yaratildi');
   if (fs.existsSync(belgi)) return;
-  const opt = { target: process.execPath, cwd: path.dirname(process.execPath), description: 'THIjara — ijara hisobi', icon: process.execPath, iconIndex: 0, appUserModelId: 'uz.thehisobchi.thijara' };
+  const opt = { target: process.execPath, cwd: path.dirname(process.execPath), description: 'THE HISOBCHI Ijara — ijara hisobi', icon: process.execPath, iconIndex: 0, appUserModelId: 'uz.thehisobchi.thijara' };
   for (const dir of [app.getPath('desktop'), path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs')]) {
     try { shell.writeShortcutLink(path.join(dir, 'THIjara.lnk'), 'create', opt); } catch (e) {}
   }
@@ -86,21 +86,21 @@ function kirishYop(natija) { if (!kirish) return; const k = kirish; kirish = nul
 ipcMain.handle('hisobKir', () => new Promise((tayyor) => {
   kirishYop({ xato: 'bekor' });
   const http = require('http'), crypto = require('crypto'), holat = crypto.randomBytes(24).toString('hex');
-  const BET = (sarlavha, matn) => `<!doctype html><html lang="uz"><meta charset="utf-8"><title>THIjara</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f4ee;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#23251a}div{background:#fff;border:1px solid #dcdccb;border-radius:20px;padding:32px 36px;max-width:440px;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px;color:#155058}p{margin:0;color:#66684f}</style><div><h1>${sarlavha}</h1><p>${matn}</p></div><script>setTimeout(function(){window.close()},1500)</script></html>`;
+  const BET = (sarlavha, matn) => `<!doctype html><html lang="uz"><meta charset="utf-8"><title>THE HISOBCHI Ijara</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f4ee;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#23251a}div{background:#fff;border:1px solid #dcdccb;border-radius:20px;padding:32px 36px;max-width:440px;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px;color:#155058}p{margin:0;color:#66684f}</style><div><h1>${sarlavha}</h1><p>${matn}</p></div><script>setTimeout(function(){window.close()},1500)</script></html>`;
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1');
     if (u.pathname !== '/th-hisob') { res.writeHead(404); res.end(); return; }
     const b = u.searchParams.get('belgi') || '', h = u.searchParams.get('holat') || '';
     const ok = h.length === holat.length && crypto.timingSafeEqual(Buffer.from(h), Buffer.from(holat)) && /^q_[0-9a-f]{64}$/.test(b);
     res.writeHead(ok ? 200 : 400, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
-    res.end(ok ? BET('✓ THIjara’ga kirdingiz', 'Dasturga qayting. Bu sahifani yopişingiz mumkin.<br><br>Дастурга қайтинг. · Вернитесь в программу. · Return to the program.') : BET('Kirib bölmadi', 'Dasturda «Kiriş»ni qayta bosing.<br><br>Дастурда «Кириш»ни қайта босинг. · Нажмите «Войти» в программе ещё раз. · Press “Sign in” in the program again.'));
+    res.end(ok ? BET('✓ THE HISOBCHI Ijara’ga kirdingiz', 'Dasturga qayting. Bu sahifani yopişingiz mumkin.<br><br>Дастурга қайтинг. · Вернитесь в программу. · Return to the program.') : BET('Kirib bölmadi', 'Dasturda «Kiriş»ni qayta bosing.<br><br>Дастурда «Кириш»ни қайта босинг. · Нажмите «Войти» в программе ещё раз. · Press “Sign in” in the program again.'));
     if (ok) { kirishYop({ belgi: b }); if (oyna) { if (oyna.isMinimized()) oyna.restore(); oyna.show(); oyna.focus(); } }
   });
   server.on('error', () => kirishYop({ xato: 'server' }));
   server.listen(0, '127.0.0.1', () => {
     const port = server.address().port;
     kirish = { server, tayyor, taymer: setTimeout(() => kirishYop({ xato: 'muddat' }), 10 * 60 * 1000) };
-    const nom = 'THIjara — ' + require('os').hostname();
+    const nom = 'THE HISOBCHI Ijara — ' + require('os').hostname();
     shell.openExternal(`https://thehisobchi.uz/kabinet.html?dastur=thijara&port=${port}&holat=${holat}&nom=${encodeURIComponent(nom)}`);
   });
 }));
@@ -111,7 +111,7 @@ function diskYop(natija) { if (!disk) return; const k = disk; disk = null; clear
 const diskKirish = (hint) => new Promise((tayyor) => {
   diskYop({ xato: 'bekor' });
   const http = require('http'), crypto = require('crypto'), holat = crypto.randomBytes(24).toString('hex');
-  const BET = (sarlavha, matn) => `<!doctype html><html lang="uz"><meta charset="utf-8"><title>THIjara</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f4ee;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#23251a}div{background:#fff;border:1px solid #dcdccb;border-radius:20px;padding:32px 36px;max-width:440px;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px;color:#155058}p{margin:0;color:#66684f}</style><div><h1>${sarlavha}</h1><p>${matn}</p></div><script>history.replaceState(null,'','/');setTimeout(function(){window.close()},1500)</script></html>`;
+  const BET = (sarlavha, matn) => `<!doctype html><html lang="uz"><meta charset="utf-8"><title>THE HISOBCHI Ijara</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f4ee;font:16px/1.5 system-ui,Segoe UI,Arial,sans-serif;color:#23251a}div{background:#fff;border:1px solid #dcdccb;border-radius:20px;padding:32px 36px;max-width:440px;text-align:center}h1{font-size:22px;font-weight:600;margin:0 0 8px;color:#155058}p{margin:0;color:#66684f}</style><div><h1>${sarlavha}</h1><p>${matn}</p></div><script>history.replaceState(null,'','/');setTimeout(function(){window.close()},1500)</script></html>`;
   const server = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1');
     if (u.pathname !== '/th-disk') { res.writeHead(404); res.end(); return; }
@@ -200,7 +200,7 @@ app.whenReady().then(() => {
   yorliqlar();
   Menu.setApplicationMenu(null);
   oyna = new BrowserWindow({
-    width: 1320, height: 860, minWidth: 900, minHeight: 600, title: 'THIjara', backgroundColor: '#f4f4ee',
+    width: 1320, height: 860, minWidth: 900, minHeight: 600, title: 'THE HISOBCHI Ijara', backgroundColor: '#f4f4ee',
     icon: path.join(__dirname, 'src', 'belgi.ico'), show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });

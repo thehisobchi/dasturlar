@@ -2,7 +2,7 @@
 
 Bu omborda THE HISOBCHI dasturlarining Windows örnatuvçilari yiğiladi va «Releases» bölimida e’lon qilinadi.
 
-- **THIjara** — ijara hisobi: https://thehisobchi.uz/ijara.html
+- **THE HISOBCHI Ijara** (THIjara) — ijara hisobi: https://thehisobchi.uz/ijara.html
 - Örnatiş yöriqnomasi: https://thehisobchi.uz/ornatish.html
 
 Yuklab oliş havolasi (doim eng oxirgi versiya):
